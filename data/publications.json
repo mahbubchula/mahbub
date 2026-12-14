@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-12",
+  "lastUpdated": "2026-12-14",
   "authorNote": "An asterisk (*) denotes corresponding author.",
   "profiles": {
     "scholar": "https://scholar.google.com/citations?hl=en&user=PGwRExQAAAAJ",
@@ -94,6 +94,26 @@
         "icon": "plug-zap",
         "label": "EV Adoption",
         "theme": "policy"
+      }
+    },
+    {
+      "id": "journal-2027-shared-micromobility-bangladesh",
+      "category": "published-journal",
+      "year": 2027,
+      "title": "Determinants of shared micromobility adoption in Bangladesh: Evidence from a developing-country context",
+      "authors": "Hassan, M.; Ray, S. C.; Choocharukul, K.*",
+      "venue": "Journal of Urban Mobility",
+      "details": "11, 100325",
+      "doi": "10.1016/j.urbmob.2026.100325",
+      "topics": [
+        "Shared micromobility",
+        "Technology adoption",
+        "Travel behaviour"
+      ],
+      "visual": {
+        "icon": "bike",
+        "label": "Shared Micromobility",
+        "theme": "sustainable"
       }
     },
     {
