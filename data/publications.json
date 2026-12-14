@@ -638,14 +638,14 @@
       }
     },
     {
-      "id": "accepted-2026-federated-learning-its",
-      "category": "accepted-journal",
+      "id": "journal-2026-federated-learning-its",
+      "category": "published-journal",
       "year": 2026,
       "title": "The role of federated learning in intelligent transportation systems: A systematic review of taxonomy, emerging trends, applications, open challenges, and future research directions",
-      "authors": "Hassan, M.*; Ray, S. C.; Islam, M. K.; Rahman, M. M. H.",
-      "venue": "CMES-Computer Modeling in Engineering & Sciences",
-      "details": "Accepted for publication",
-      "doi": "",
+      "authors": "Hassan, M.*; Ray, S. C.; Islam, M. K.*; Rahman, M. M. H.",
+      "venue": "Computer Modeling in Engineering & Sciences",
+      "details": "Advance online publication",
+      "doi": "10.32604/cmes.2026.092525",
       "topics": [
         "Federated learning",
         "Intelligent transportation systems",
@@ -655,8 +655,28 @@
         "icon": "share-2",
         "label": "Federated Learning",
         "theme": "systems"
-      },
-      "doiStatus": "not-assigned"
+      }
+    },
+    {
+      "id": "accepted-2026-trustworthy-ai-transport",
+      "category": "accepted-journal",
+      "year": 2026,
+      "title": "Trustworthy artificial intelligence in transportation systems: A comprehensive survey of foundations, assessment, governance, applications, challenges, and future directions",
+      "authors": "Hassan, M.*",
+      "venue": "Archives of Computational Methods in Engineering",
+      "details": "Accepted for publication",
+      "doi": "",
+      "doiStatus": "not-assigned",
+      "topics": [
+        "Trustworthy AI",
+        "Intelligent transportation systems",
+        "AI governance"
+      ],
+      "visual": {
+        "icon": "shield-check",
+        "label": "Trustworthy AI",
+        "theme": "ai"
+      }
     },
     {
       "id": "accepted-2026-xai-safety-review",
@@ -700,8 +720,8 @@
       }
     },
     {
-      "id": "chapter-2026-dhaka-metro",
-      "category": "book-chapter",
+      "id": "conference-2026-dhaka-metro",
+      "category": "conference",
       "year": 2026,
       "title": "A study on the impact of the newly constructed metro rail in Dhaka on travel behavior",
       "authors": "Hassan, M.*; Mehjabin, F.; Al Nafees, A.; Paul, A.; Chowdhury, M. A. H.; Mahin, H. D.; Reza, M. S.",
