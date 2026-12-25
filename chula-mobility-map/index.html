@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chulalongkorn mobility map</title>
+<meta name="description" content="Interactive map of the CU shuttle lines, BTS and MRT stations, cycle route and walking times around Chulalongkorn University, Bangkok.">
+<link rel="canonical" href="https://mahbubchula.github.io/mahbub/chula-mobility-map/">
+<meta property="og:title" content="Chulalongkorn mobility map"><meta property="og:description" content="Interactive map of the CU shuttle lines, BTS and MRT stations, cycle route and walking times around Chulalongkorn University, Bangkok."><meta property="og:url" content="https://mahbubchula.github.io/mahbub/chula-mobility-map/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23de5c8e'/%3E%3Cpath d='M7 23V11h18v12' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='7' cy='23' r='3.5'/%3E%3Ccircle cx='25' cy='23' r='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1015);--ink:light-dark(#000,#fbeef3);--soft:light-dark(#4a3a41,#d3bcc6);--pink:light-dark(#de5c8e,#8f2e56);--blush:light-dark(#fde6ee,#2b1821);--rule:light-dark(#e9c3d1,#54313f);--panel:light-dark(#fff,#22151b);
+--land:light-dark(#f3eef0,#20171b);--campus:light-dark(#fbd5e2,#45202f);--uni:light-dark(#e88bae,#99476a);--oth:light-dark(#e0d9dc,#33282d);--road:light-dark(#fff,#4b3c43);--case:light-dark(#d5cad0,#170f13);--foot:light-dark(#cdbcc4,#5b4951);--green:light-dark(#bfdcae,#2c4a2c);--water:light-dark(#a5d2e8,#21485c);--sport:light-dark(#d3e6b4,#39522a);--halo:light-dark(#fff,#170f13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Times New Roman",Tinos,Times,"Noto Serif Thai",serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}button,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--pink);padding:18px max(4vw,16px) 16px}
+header h1{font-size:clamp(32px,4.4vw,50px)}header p{margin:6px 0 0;font-size:18px;max-width:none}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:min(860px,calc(100vh - 24px));min-height:620px;border-bottom:1px solid var(--rule)}
+#mapbox{position:relative;background:var(--land);overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#map:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);font-size:22px;line-height:1;cursor:pointer}
+#card{position:absolute;left:12px;bottom:12px;width:min(320px,calc(100% - 24px));background:var(--panel);border-radius:10px;padding:14px 16px;box-shadow:0 4px 18px #0004}
+#card h3{font-size:20px;padding-right:34px}#card p{margin:4px 0 0;font-size:15px}#card .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer}
+#card .row{display:flex;gap:8px;margin-top:10px}#card .row button{flex:1;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--blush);cursor:pointer}
+#credit{position:absolute;right:6px;bottom:4px;font-size:13px;background:var(--halo);padding:0 6px;border-radius:4px;opacity:.9}
+#side{overflow:auto;padding:18px 20px 22px;background:var(--panel);border-left:1px solid var(--rule)}
+#side h2{font-size:25px;margin:0 0 10px}#side h2+*{margin-top:0}
+label.f{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;margin-bottom:8px}
+select{width:100%;min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--blush)}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--rule);border-radius:10px;background:none;padding:10px 12px;margin:8px 0 0;cursor:pointer;line-height:1.35;font-size:16px}
+.opt b.t{font-size:22px;display:block}.opt[aria-pressed=true]{border-color:var(--pink);background:var(--blush)}
+.no{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;padding:0 7px;font-weight:700;font-size:16px;line-height:1}
+#layers{display:grid;gap:4px;margin-top:22px}
+#layers button{display:flex;align-items:center;gap:10px;min-height:44px;border:0;border-radius:8px;background:none;text-align:left;padding:2px 6px;cursor:pointer;line-height:1.2;font-size:16px}
+#layers button:hover{background:var(--blush)}#layers button[aria-pressed=false]{opacity:.42}#layers button span:last-child{flex:1}
+.sw{width:30px;height:8px;border-radius:4px;flex:none}.dash{height:0;border-radius:0;border-top:4px dashed}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:4px 0 8px}
+.seg button{border:0;background:none;min-height:44px;cursor:pointer}.seg [aria-pressed=true]{background:var(--pink);font-weight:700}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}#mapbox{height:min(72vh,680px);min-height:440px}.zoom{right:auto;left:10px;top:10px;grid-auto-flow:column}#side{border-left:0;border-top:1px solid var(--rule)}}
+</style>
+<header><h1>Getting around Chulalongkorn</h1><p>Five shuttle loops, three train stations at the gates, and a campus you can cross on foot.</p></header>
+<main>
+<section id="app" aria-label="Mobility map and trip planner">
+ <div id="mapbox"><canvas id="map" tabindex="0" role="img" aria-label="Map of Chulalongkorn University with shuttle lines, train stations, stops and paths. The same information is listed in the sections below."></canvas><div id="wait">Loading the map</div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" aria-label="Show the whole campus"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
+  <div id="card" hidden></div><div id="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></div></div>
+ <div id="side"><h2>Plan a trip</h2>
+  <label class="f" for="from">From<select id="from"></select></label><label class="f" for="to">To<select id="to"></select></label>
+  <div class="seg" id="day"><button data-d="w" aria-pressed="true">Weekday</button><button data-d="s" aria-pressed="false">Saturday</button></div>
+  <div id="opts" aria-live="polite"></div>
+  <div id="layers"></div></div>
+</section>
+
+<style>
+#lines{background:var(--blush)}#strips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:22px}
+.strip{display:flex;flex-direction:column}.strip h3{font-size:20px;display:flex;gap:9px;align-items:start;min-height:66px}.strip h3 .no{flex:none;margin-top:-2px}
+.strip small{font-size:15px;color:var(--soft);display:block;margin:-10px 0 12px;line-height:1.4}
+.strip ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.strip ol::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:7px;border-radius:4px;background:var(--c)}
+.strip li{position:relative;padding:3px 0 3px 27px;font-size:16px;line-height:1.25}
+.strip li::before{content:"";position:absolute;left:2px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.strip li.e{font-weight:700}
+@media(max-width:1000px){#strips{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.strip h3{min-height:0}.strip small{margin-top:4px}.strip ol{justify-content:flex-start}}
+</style>
+<section class="band" id="lines"><div class="in"><h2>Every line starts or turns at Sala Phra Kieo</h2>
+<p>Each loop runs one way, so read the stops from top to bottom. The last stop leads back to the first.</p><div id="strips"></div></div></section>
+
+<style>
+#walkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:18px}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,58px);gap:4px;align-items:center;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.2}
+.wr>span{padding:8px 0}.wr .m{text-align:center;border-radius:6px;padding:8px 0;font-variant-numeric:tabular-nums}.wr .best{background:var(--pink);font-weight:700}
+.wr.h{font-weight:700;align-items:end;font-size:14px}
+@media(max-width:860px){#walkgrid{grid-template-columns:minmax(0,1fr)}#walkgrid div+div>.h{display:none}}@media(max-width:480px){.wr{grid-template-columns:minmax(0,1fr) repeat(4,46px)}}
+</style>
+<section class="band"><div class="in"><h2>Which station to get off at</h2>
+<p>Minutes on foot along mapped paths, at 80 metres a minute. The nearest station is marked in pink. Signals and stairs add time.</p><div id="walkgrid"></div></div></section>
+
+<style>
+#know{background:var(--pink)}#know .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:16px}#know h3{font-size:21px;margin-bottom:6px}#know p{font-size:17px}
+#refs{font-size:16px}#refs p{padding-left:2em;text-indent:-2em;max-width:none;overflow-wrap:anywhere;margin-bottom:8px}#refs h2{font-size:26px}
+@media(max-width:860px){#know .g{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section class="band" id="know"><div class="in"><h2>Before you rely on the bus</h2><div class="g">
+<div><h3>Hours and fare</h3><p>The shuttle is free for students, faculty and staff. It runs Monday to Saturday, 7 am to 7 pm. Only Lines 1 and 2 run on Saturday (Chulalongkorn University, n.d.).</p></div>
+<div><h3>The operator changed in 2026</h3><p>Thai Smile Bus ended its CU POP service on 30 June 2026 (Matichon, 2026). Routes here follow the university page and OpenStreetMap, so check the live position in the ViaBus app before you wait.</p></div>
+<div><h3>Two things that differ by source</h3><p>In August 2024, Lines 1 and 4 began testing a shortcut through Soi Chulalongkorn 62 from 3 pm to 6 pm (Chulalongkorn University, 2024). The university page also lists a Line 6, which has no mapped path and is left out.</p></div>
+</div></div></section>
+<section class="band" id="refs"><div class="in"><h2>Sources and method</h2>
+<p style="text-indent:0;padding:0;max-width:75ch">Shuttle paths, stops, stations and walking paths come from OpenStreetMap, downloaded on 25 December 2026. Walk times use the shortest mapped path. Bus options are ranked with an assumed wait of 5 minutes and a speed of 12 km per hour, because the timetable that the university posts on its CU POP BUS Facebook page was not used here. Bike points are approximate. This is an independent map and not an official service of Chulalongkorn University.</p>
+<p>Chulalongkorn University. (n.d.). <i>CU shuttle bus</i>. Retrieved December 25, 2026, from <a href="https://www.chula.ac.th/en/about/green-university/cu-shuttle-bus/">https://www.chula.ac.th/en/about/green-university/cu-shuttle-bus/</a></p>
+<p>Chulalongkorn University. (2024, August 21). <i>CU POP BUS lines 1 and 4 test run new routes</i>. <a href="https://www.chula.ac.th/en/news/181047/">https://www.chula.ac.th/en/news/181047/</a></p>
+<p>Matichon. (2026, July 4). <i>ไทยสมายล์บัส แจ้งสิ้นสุดให้บริการ CU POP</i> [Thai Smile Bus announces the end of the CU POP service]. <a href="https://www.matichon.co.th/local/news_5791653">https://www.matichon.co.th/local/news_5791653</a></p>
+<p>OpenStreetMap contributors. (2026). <i>OpenStreetMap</i> [Data set]. <a href="https://www.openstreetmap.org">https://www.openstreetmap.org</a></p>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('map'),cx=cv.getContext('2d'),box=$('mapbox');
+const LC={1:['#d72400','#fff','BTS Siam'],2:['#0056d6','#fff','BTS National Stadium'],3:['#5f9a3c','#000','Faculty of Medicine'],4:['#f4c81f','#000','BTS Siam and Samyan Mitrtown'],5:['#863287','#fff','CU Terrace']};
+const RC={silom:'#00695c',sukhumvit:'#6cb52d',mrt:'#1c3f94'},PACE=80;
+let M,V={s:.4,x:1100,y:1230},W=0,H=0,dpr=1,P={},on={1:1,2:1,3:1,4:1,5:1,rail:1,bike:1,city:0},day='w',sel=null,trip=null,opts=[],hits=[],C={},adj,fam='"Times New Roman",Tinos,Times,"Noto Serif Thai",serif';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dec=a=>{let x=a[0],y=a[1],o=[[x/2,y/2]];for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/2,y/2])}return o};
+const mk=(l,z)=>{const p=new Path2D;for(const a of l){const q=dec(a);p.moveTo(...q[0]);for(let i=1;i<q.length;i++)p.lineTo(...q[i]);if(z)p.closePath()}return p};
+const badge=k=>`<span class="no" style="background:${LC[k][0]};color:${LC[k][1]}">${k}</span>`;
+const mins=m=>Math.max(1,Math.round(m/PACE)),short=n=>n.replace('Faculty of ','').replace(' (Office of Academic Resources)','').replace('Chulalongkorn University ','CU ').replace('Commerce and Accountancy','Commerce').replace('King Chulalongkorn Memorial Hospital','Chulalongkorn Hospital');
+const pubs=k=>day==='w'||k<3;
+// view
+const T=p=>[(p[0]-V.x)*V.s+W/2,(p[1]-V.y)*V.s+H/2];
+const fit=(x0=330,y0=330,x1=1960,y1=2090)=>{V.s=Math.min(W/(x1-x0),H/(y1-y0));V.x=(x0+x1)/2;V.y=(y0+y1)/2;draw()};
+const clampV=()=>{V.s=Math.min(6,Math.max(.22,V.s));V.x=Math.min(2350,Math.max(250,V.x));V.y=Math.min(2400,Math.max(200,V.y))};
+const zoomAt=(f,px=W/2,py=H/2)=>{const wx=(px-W/2)/V.s+V.x,wy=(py-H/2)/V.s+V.y;V.s*=f;clampV();V.x=wx-(px-W/2)/V.s;V.y=wy-(py-H/2)/V.s;clampV();draw()};
+function offset(q,d){ // parallel polyline, d in metres to the right
+ const n=q.length,o=[];for(let i=0;i<n;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[Math.min(n-1,i+1)];
+  let ax=b[0]-a[0],ay=b[1]-a[1],bx=c[0]-b[0],by=c[1]-b[1];let la=Math.hypot(ax,ay),lb=Math.hypot(bx,by);if(!la){ax=bx;ay=by;la=lb}if(!lb){bx=ax;by=ay;lb=la}
+  const n1=[-ay/la,ax/la],n2=[-by/lb,bx/lb],k=n1[0]*n2[0]+n1[1]*n2[1];
+  if(k<-.5){o.push([b[0]+n1[0]*d,b[1]+n1[1]*d],[b[0]+n2[0]*d,b[1]+n2[1]*d]);continue}
+  const m=1/(1+k);o.push([b[0]+(n1[0]+n2[0])*d*m,b[1]+(n1[1]+n2[1])*d*m])}return o}
+const poly=(q,close)=>{cx.beginPath();q.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));if(close)cx.closePath()};
+const slice=(L,a,b)=>{const o=[at(L,a)];L.q.forEach((p,i)=>{if(L.c[i]>a&&L.c[i]<b)o.push(p)});o.push(at(L,b));return o};
+const at=(L,d)=>{let i=1;while(i<L.c.length-1&&L.c[i]<d)i++;const u=(d-L.c[i-1])/((L.c[i]-L.c[i-1])||1);return[L.q[i-1][0]+u*(L.q[i][0]-L.q[i-1][0]),L.q[i-1][1]+u*(L.q[i][1]-L.q[i-1][1])]};
+let queued=0;const draw=()=>{if(!queued&&M){queued=1;requestAnimationFrame(()=>{queued=0;paint()})}};
+function paint(){
+ const s=V.s,px=1/s;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=C.land;cx.fillRect(0,0,W,H);
+ cx.setTransform(dpr*s,0,0,dpr*s,dpr*(W/2-V.x*s),dpr*(H/2-V.y*s));cx.lineJoin=cx.lineCap='round';
+ const F=(p,c)=>{cx.fillStyle=c;cx.fill(p)},S=(p,c,w)=>{cx.strokeStyle=c;cx.lineWidth=w;cx.stroke(p)};
+ F(P.campus,C.campus);F(P.green,C.green);F(P.sport,C.sport);F(P.water,C.water);F(P.oth,C.oth);
+ const rw=[17,13,10,7,4].map((w,i)=>Math.max(w,[4,3.4,2.4,1.4,.8][i]*px));
+ if(s>.75){cx.setLineDash([3,2.5]);S(P.r5,C.foot,1);cx.setLineDash([])}
+ for(let i=4;i>=0;i--)if(i<4||s>.35)S(P['r'+i],C.case,rw[i]+1.6*px);
+ for(let i=4;i>=0;i--)if(i<4||s>.35)S(P['r'+i],C.road,rw[i]);
+ F(P.uni,C.uni);
+ if(on.bike){S(P.bike,C.halo,5*px);cx.lineCap='butt';cx.setLineDash([5*px,4*px]);S(P.bike,'#c2185b',2.4*px);cx.setLineDash([]);cx.lineCap='round'}
+ if(on.rail)for(const k in RC){S(P[k],C.halo,9*px);S(P[k],RC[k],6*px);cx.setLineDash([1,14*px]);S(P[k],'#fff',2.2*px);cx.setLineDash([])}
+ // shuttle ribbons
+ const vis=[1,2,3,4,5].filter(k=>on[k]&&pubs(k)),lw=Math.min(6.5,Math.max(2.6,3.1+s*1.9)),gap=(lw+.9)*px,dim=trip?.25:1;
+ const ribs=vis.map(k=>[k,M.lines[k].runs.flatMap(([sl,q])=>{const v=sl.filter(x=>vis.includes(x[0])),u=[...new Set(v.map(x=>x[0]))],lead=v[0][1]?1:-1;return offset(q,(u.indexOf(k)-(u.length-1)/2)*gap*lead)})]);
+ cx.globalAlpha=dim;for(const[k,q]of ribs){poly(q);cx.strokeStyle=C.halo;cx.lineWidth=(lw+2.4)*px;cx.stroke()}
+ for(const[k,q]of ribs){poly(q);cx.strokeStyle=LC[k][0];cx.lineWidth=lw*px;cx.stroke()}
+ if((on[1]||on[4])&&day==='w'){cx.setLineDash([6*px,5*px]);S(P.soi,'#d72400',3*px);cx.setLineDash([])}
+ // arrows
+ for(const[k,q]of ribs){let acc=-(60+k*13)*px,step=150*px;for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);acc+=l;if(acc>step&&l>16*px){acc=0;const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,t=Math.atan2(b[1]-a[1],b[0]-a[0]),r=lw*.78*px;cx.save();cx.translate(x,y);cx.rotate(t);cx.beginPath();cx.moveTo(r*1.1,0);cx.lineTo(-r*.7,-r*.85);cx.lineTo(-r*.7,r*.85);cx.closePath();cx.fillStyle=k==4?'#000':'#fff';cx.fill();cx.restore()}}}
+ cx.globalAlpha=1;
+ if(trip){for(const g of trip.segs){poly(g.q);if(g.k){cx.strokeStyle=C.halo;cx.lineWidth=13*px;cx.stroke();cx.strokeStyle=LC[g.k][0];cx.lineWidth=8*px;cx.stroke()}else{cx.strokeStyle=C.halo;cx.lineWidth=9*px;cx.stroke();cx.setLineDash([.1,8*px]);cx.strokeStyle=C.ink;cx.lineWidth=5*px;cx.stroke();cx.setLineDash([])}}}
+ // screen space marks and labels
+ cx.setTransform(dpr,0,0,dpr,0,0);hits=[];const boxes=[],lab=[];
+ const dot=(p,r,f,st,w)=>{cx.beginPath();cx.arc(p[0],p[1],r,0,7);cx.fillStyle=f;cx.fill();cx.strokeStyle=st;cx.lineWidth=w;cx.stroke()};
+ const seen=p=>p[0]>-40&&p[1]>-40&&p[0]<W+40&&p[1]<H+40;
+ const free=(x,y,w,h)=>{if(x<2||y<2||x+w>W-2||y+h>H-22)return 0;for(const b of boxes)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return 0;return 1};
+ {const a=$('zin').parentNode,b=a.getBoundingClientRect(),m=box.getBoundingClientRect();boxes.push([b.left-m.left-4,b.top-m.top-4,b.width+8,b.height+8])}
+ if(on.city&&s>.32)for(const b of M.city){const p=T(b);if(seen(p)){cx.fillStyle=C.ink;cx.fillRect(p[0]-3.5,p[1]-3.5,7,7);hits.push([p,'city',b]);if(s>1.1)lab.push([5,b[2],p,13,0,6])}}
+ if(on.bike&&s>.3)for(const b of M.docks){const p=T(b);if(seen(p)){dot(p,5.5,'#c2185b',C.halo,2);hits.push([p,'dock',b]);if(s>1.6)lab.push([6,'Bike share point',p,13,0,8])}}
+ for(const o of M.places){const p=T(o.p);if(!seen(p))continue;hits.push([p,'place',o]);const f=o.g==='Faculties';if(s<.5&&!f&&!/sala|park|siamsq|mbk|lib|mitr|market|csq|dorm|hosp/.test(o.id))continue;lab.push([f?2:3,short(o.n),p,s>.8?16:14.5,f,0])}
+ for(const k in M.stops){const o=M.stops[k];if(!o.l.some(l=>vis.includes(+l)))continue;const p=T(o.m);if(!seen(p))continue;cx.globalAlpha=dim<1?.5:1;dot(p,s>.8?6.5:4.6,C.halo,C.ink,s>.8?2.6:2);cx.globalAlpha=1;hits.push([p,'stop',o]);boxes.push([p[0]-5,p[1]-5,10,10]);if(s>.95)lab.push([4,o.n,p,14,0,10,1])}
+ if(on.rail)for(const o of M.stations){for(const e of o.e){const p=T(e);if(s>.7&&seen(p))dot(p,3.4,o.o==='MRT'?RC.mrt:RC.silom,C.halo,1.5)}
+  const p=T(o.p);if(!seen(p))continue;dot(p,10,C.halo,C.ink,3.2);cx.fillStyle=o.o==='MRT'?RC.mrt:RC.silom;cx.beginPath();cx.arc(p[0],p[1],4.8,0,7);cx.fill();hits.push([p,'station',o]);boxes.push([p[0]-12,p[1]-12,24,24]);lab.push([0,o.o+' '+o.n,p,17,1,15,1])}
+ if(trip)for(const[p0,t]of trip.ends){const p=T(p0);dot(p,8,C.ink,C.halo,3);boxes.push([p[0]-9,p[1]-9,18,18]);lab.push([-1,short(t),p,17,1,13,1])}
+ cx.lineJoin='round';cx.textBaseline='middle';lab.sort((a,b)=>a[0]-b[0]);const done=new Set;
+ for(const[r,t,p,z,b,g,side]of lab){if(done.has(t))continue;cx.font=(b?'700 ':r===4||r===3?'italic ':'')+z+'px '+fam;let ls=[t];if(t.length>17&&t.includes(' ')){const w=t.split(' ');let best=1,bd=99;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(' ').length-w.slice(i).join(' ').length);if(d<bd){bd=d;best=i}}ls=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
+  const w=Math.max(...ls.map(l=>cx.measureText(l).width)),h=z*1.08*ls.length;
+  const c=side||g?[[p[0]+g,p[1]-h/2,'left'],[p[0]-g-w,p[1]-h/2,'right'],[p[0]-w/2,p[1]-g-h,'center'],[p[0]-w/2,p[1]+g,'center']]:[[p[0]-w/2,p[1]-h/2,'center'],[p[0]-w/2,p[1]-h-8,'center'],[p[0]-w/2,p[1]+8,'center'],[p[0]+14,p[1]-h/2,'left'],[p[0]-14-w,p[1]-h/2,'right']];
+  const k=c.find(k=>free(k[0]-3,k[1]-2,w+6,h+3));if(!k)continue;done.add(t);boxes.push([k[0]-3,k[1]-2,w+6,h+3]);
+  ls.forEach((l,i)=>{const lw=cx.measureText(l).width,x=k[2]==='left'?k[0]:k[2]==='right'?k[0]+w-lw:k[0]+(w-lw)/2,y=k[1]+z*1.08*(i+.5);cx.strokeStyle=C.halo;cx.lineWidth=4;cx.strokeText(l,x,y);cx.fillStyle=C.ink;cx.fillText(l,x,y)})}
+ for(const[lv,n,x,y,a]of M.labels){if(trip||lv&&s<.55)continue;const p=T([x,y]);if(!seen(p))continue;const z=lv?13:14;cx.font=z+'px '+fam;const w=cx.measureText(n).width,r=a*Math.PI/180,bw=Math.abs(Math.cos(r))*w+z,bh=Math.abs(Math.sin(r))*w+z;
+  for(const sh of[0,60,-60,120,-120]){const o=lv||/Rama|Banthat|Ratcha/.test(n)?0:15,q=[p[0]+Math.cos(r)*sh-Math.sin(r)*o,p[1]+Math.sin(r)*sh+Math.cos(r)*o];
+  const pts=[-.45,-.22,0,.22,.45].map(u=>[q[0]+Math.cos(r)*w*u-7,q[1]+Math.sin(r)*w*u-7,14,14]);if(pts.every(b=>free(...b))){pts.forEach(b=>boxes.push(b));cx.save();cx.translate(...q);cx.rotate(r);cx.textAlign='center';cx.strokeStyle=C.halo;cx.lineWidth=3.5;cx.strokeText(n,0,0);cx.fillStyle=C.soft;cx.fillText(n,0,0);cx.restore();break}}}
+}
+// walking network
+function dij(src){const n=M.g.n,D=new Float64Array(n).fill(1e9),B=new Int32Array(n).fill(-1),h=[];const push=(d,u)=>{h.push([d,u]);let i=h.length-1;while(i){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}},pop=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1][0]<h[c][0])c++;if(h[c][0]>=h[i][0])break;[h[c],h[i]]=[h[i],h[c]];i=c}}return t};
+ for(const[u,d]of src)if(d<D[u]){D[u]=d;push(d,u)}while(h.length){const[d,u]=pop();if(d>D[u])continue;for(const[v,l,e]of adj[u])if(d+l<D[v]){D[v]=d+l;B[v]=e;push(d+l,v)}}return{D,B}}
+const reach=(f,dst)=>{let b=[1e9,-1];for(const[u,d]of dst)if(f.D[u]+d<b[0])b=[f.D[u]+d,u];return b};
+function trace(f,u){const o=[];while(f.B[u]>=0){const e=M.g.e[f.B[u]],q=dec(e[3]);if(e[1]===u){o.push(...q.reverse());u=e[0]}else{o.push(...q);u=e[1]}}return o.reverse()}
+const node=id=>M.stations.find(o=>o.id===id)||M.places.find(o=>o.id===id);
+function plan(show){
+ const a=node($('from').value),b=node($('to').value);opts=[];trip=null;
+ if(a===b){$('opts').innerHTML='<p>Choose two different places.</p>';draw();return}
+ const fa=dij(a.s),fb=dij(b.s),[wd,wu]=reach(fa,b.s);
+ opts.push({cost:wd/PACE,walk:wd,segs:[{q:[...trace(fa,wu)]}]});
+ for(const k of[1,2,3,4,5]){if(!pubs(k))continue;const L=M.lines[k],n=L.seq.length;let best;
+  for(let i=0;i<n-1;i++){const x=reach(fa,M.stops[L.seq[i][0]].s);if(x[0]>1300)continue;for(let j=i+1;j<n;j++){const y=reach(fb,M.stops[L.seq[j][0]].s),r=L.seq[j][1]-L.seq[i][1],c=(x[0]+y[0])/PACE+5+r/200;if(!best||c<best.cost)best={cost:c,walk:x[0]+y[0],x,y,i,j,r,k}}}
+  if(best&&wd-best.walk>2*PACE){best.segs=[{q:trace(fa,best.x[1])},{k,q:slice(L,L.seq[best.i][1],L.seq[best.j][1])},{q:trace(fb,best.y[1]).reverse()}].filter(g=>g.q.length>1);opts.push(best)}}
+ const bus=opts.slice(1).sort((p,q)=>p.cost-q.cost).slice(0,2);opts=[opts[0],...bus];opts.forEach(o=>o.ends=[[a.p,(a.o?a.o+' ':'')+a.n],[b.p,(b.o?b.o+' ':'')+b.n]]);
+ $('opts').innerHTML=opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false"><b class="t">${o.k?badge(o.k)+` ${mins(o.walk)} min walk and ${o.j-o.i} stop${o.j-o.i>1?'s':''}`:`${mins(o.walk)} min walk`}</b>${o.k?`Board at ${esc(M.stops[M.lines[o.k].seq[o.i][0]].n)}. Get off at ${esc(M.stops[M.lines[o.k].seq[o.j][0]].n)}. Ride ${(o.r/1000).toFixed(1)} km, plus the wait.`:`${(o.walk/1000).toFixed(1)} km on foot all the way.`}</button>`).join('')+(bus.length?'':`<p style="font-size:16px;margin:8px 0 0">No shuttle saves more than two minutes of walking here.</p>`);
+ if(show)pick(opts.length>1&&opts[1].cost<opts[0].cost?1:0);else draw()}
+function pick(i){const same=trip===opts[i];trip=same?null:opts[i];document.querySelectorAll('.opt').forEach((b,j)=>b.setAttribute('aria-pressed',!same&&i===j));$('card').hidden=true;
+ if(trip){const q=trip.segs.flatMap(g=>g.q).concat(trip.ends.map(e=>e[0])),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);fit(Math.min(...xs)-170,Math.min(...ys)-130,Math.max(...xs)+170,Math.max(...ys)+130)}else draw()}
+function info(h){const[p,k,o]=h,c=$('card');let t='',id=o.id;
+ const nl=l=>l.map(badge).join(' ');
+ if(k==='station')t=`<h3>${o.o} ${esc(o.n)}</h3><p>${o.id==='siam'?'Sukhumvit and Silom lines. Shuttle Lines 1 and 4 stop at Lido.':o.id==='natst'?'Silom line. Shuttle Line 2 stops here.':o.id==='samyan'?'Blue line. Exit 2 opens at Chamchuri Square.':o.o==='MRT'?'Blue line.':'Silom line.'}</p>`;
+ if(k==='stop')t=`<h3>${esc(o.n)}</h3><p>${esc(o.th)}</p><p>Shuttle ${nl(o.l)}</p>`;
+ if(k==='place'){const w=M.stations.map(s=>[reach(dij(s.s),o.s)[0],s]).sort((a,b)=>a[0]-b[0])[0];t=`<h3>${esc(o.n)}</h3><p>${esc(o.th)}</p><p>${mins(w[0])} min walk from ${w[1].o} ${w[1].n}</p>`}
+ if(k==='city')t=`<h3>${esc(o[2])}</h3><p>City bus stop</p>`;
+ if(k==='dock')t=`<h3>Anywheel bike share</h3><p>Approximate parking point. Unlock and end the ride in the app.</p>`;
+ c.innerHTML=`<button class="x" aria-label="Close">×</button>${t}`+(id?`<div class="row"><button data-set="from">Start here</button><button data-set="to">Go here</button></div>`:'');c.hidden=false;
+ c.onclick=e=>{const b=e.target.closest('button');if(!b)return;c.hidden=true;if(b.dataset.set){$(b.dataset.set).value=id;plan(1)}}}
+function layers(){const row=(k,sw,t)=>`<button data-k="${k}" aria-pressed="${!!on[k]&&(isNaN(k)||pubs(+k))}">${sw}<span>${t}</span></button>`;
+ $('layers').innerHTML='<h2>Show on the map</h2>'+[1,2,3,4,5].map(k=>row(k,badge(k),`To ${LC[k][2]}${pubs(k)?'':' (not on Saturday)'}`)).join('')+row('rail',`<span class="sw" style="background:linear-gradient(90deg,${RC.sukhumvit} 33%,${RC.silom} 33% 66%,${RC.mrt} 66%)"></span>`,'BTS and MRT')+row('bike','<span class="sw dash" style="border-color:#c2185b"></span>','Cycle route and bike share')+row('city','<span class="sw" style="width:11px;height:11px;border-radius:0;margin:0 9px;background:var(--ink)"></span>','City bus stops')+'<p style="font-size:15px;margin:8px 6px 0">Red dashes show the afternoon shortcut for Lines 1 and 4. Select any stop, station or building name for details.</p>'}
+const colors=()=>{const d=document.createElement('i');document.body.append(d);for(const k of['land','campus','uni','oth','road','case','foot','green','water','sport','halo','ink','soft']){d.style.color=`var(--${k})`;C[k]=getComputedStyle(d).color}d.remove();draw()};
+const size=()=>{const r=box.getBoundingClientRect(),f=!W;dpr=Math.min(2.5,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;if(M)(f?fit():draw())};
+// input
+const pt=new Map;let moved=0,active=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.offsetX,e.offsetY]);if(pt.size===1)moved=0;active=1});
+cv.addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a){const r=hits.some(h=>Math.hypot(h[0][0]-e.offsetX,h[0][1]-e.offsetY)<13);cv.style.cursor=r?'pointer':'';return}
+ const n=[e.offsetX,e.offsetY];if(pt.size===1){moved+=Math.hypot(n[0]-a[0],n[1]-a[1]);if(moved>4){V.x-=(n[0]-a[0])/V.s;V.y-=(n[1]-a[1])/V.s;clampV();draw()}}
+ else{const o=[...pt].find(([i])=>i!==e.pointerId)[1],f=Math.hypot(n[0]-o[0],n[1]-o[1])/(Math.hypot(a[0]-o[0],a[1]-o[1])||1);moved=9;zoomAt(f,(n[0]+o[0])/2,(n[1]+o[1])/2)}pt.set(e.pointerId,n)});
+const up=e=>{pt.delete(e.pointerId);if(e.type==='pointerup'&&moved<5&&!pt.size){let b=null,d=20;const o={station:-6,stop:-1,place:0,dock:0,city:0};for(const h of hits){const r=Math.hypot(h[0][0]-e.offsetX,h[0][1]-e.offsetY)+o[h[1]];if(r<d){d=r;b=h}}b?info(b):$('card').hidden=true}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{if(!active&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.offsetX,e.offsetY)},{passive:false});
+box.addEventListener('pointerleave',()=>active=0);
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){V.x+=k[0]*60/V.s;V.y+=k[1]*60/V.s;clampV();draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.4);else if(e.key==='-')zoomAt(1/1.4)});
+$('zin').onclick=()=>zoomAt(1.5);$('zout').onclick=()=>zoomAt(1/1.5);$('zfit').onclick=()=>fit();
+$('from').onchange=$('to').onchange=()=>{plan(1);save()};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)};
+const setDay=d=>{day=d;document.querySelectorAll('#day button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===day))};
+$('day').onclick=e=>{const b=e.target.closest('button');if(!b)return;setDay(b.dataset.d);layers();plan(!!trip);save()};
+$('layers').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on[k]=!on[k];trip=null;document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',false));layers();draw()};
+const save=()=>window.claude?.hot?.snapshot?.(()=>({a:$('from').value,b:$('to').value,d:day}));
+async function start(st){
+ const r=await fetch('map-data.json');M=await r.json();
+ for(const k of['campus','uni','oth','green','water','sport'])P[k]=mk(M[k],1);M.roads.forEach((l,i)=>P['r'+i]=mk(l));for(const k in M.rail)P[k]=mk(M.rail[k]);P.bike=mk(M.bike);P.soi=mk(M.soi);
+ adj=Array.from({length:M.g.n},()=>[]);M.g.e.forEach((e,i)=>{adj[e[0]].push([e[1],e[2],i]);adj[e[1]].push([e[0],e[2],i])});
+ for(const k in M.stops)M.stops[k].l=[];
+ for(const k in M.lines){const L=M.lines[k];L.q=dec(L.p);L.c=[0];for(let i=1;i<L.q.length;i++)L.c.push(L.c[i-1]+Math.hypot(L.q[i][0]-L.q[i-1][0],L.q[i][1]-L.q[i-1][1]));const tot=L.c.at(-1);L.stops.forEach(s=>{const o=M.stops[s[0]];if(!o.l.includes(+k))o.l.push(+k);o.m??=at(L,s[1])});
+  // ride order from Sala Phra Kieo back to Sala Phra Kieo, path doubled so slices never wrap
+  const z=L.stops.findIndex(s=>s[0]==='sala');L.seq=[...L.stops.slice(z),...L.stops.slice(0,z).map(s=>[s[0],s[1]+tot]),['sala',L.stops[z][1]+tot]];L.runs.forEach(x=>x[1]=dec(x[1]));L.q=[...L.q,...L.q.slice(1)];L.c=[...L.c,...L.c.slice(1).map(c=>c+tot)]}
+ const G=['Campus life','Faculties','Around campus'],op=o=>`<option value="${o.id}">${esc((o.o?o.o+' ':'')+o.n)}</option>`,all=`<optgroup label="Train stations">${M.stations.map(op).join('')}</optgroup>`+G.map(g=>`<optgroup label="${g}">${M.places.filter(p=>p.g===g).map(op).join('')}</optgroup>`).join('');
+ $('from').innerHTML=$('to').innerHTML=all;$('from').value=node(st.a)?st.a:'siam';$('to').value=node(st.b)?st.b:'eng';setDay(st.d==='s'?'s':'w');
+ // strips
+ $('strips').innerHTML=Object.keys(M.lines).map(k=>{const L=M.lines[k];return`<div class="strip" style="--c:${LC[k][0]}"><h3>${badge(k)}<span>${LC[k][2]}</span></h3><small>${L.km.toFixed(1)} km loop. ${k<3?'Monday to Saturday.':'Monday to Friday.'}</small><ol>${L.stops.map(s=>`<li${/^(sala|lido|btsns|mit|med|terr)$/.test(s[0])?' class="e"':''}>${esc(M.stops[s[0]].n)}</li>`).join('')}</ol></div>`}).join('');
+ const f=['siam','natst','samyan','silom'].map(i=>dij(node(i).s)),rows=M.places.filter(p=>p.g==='Faculties'||/sala|lib|aud|dorm|stadium|park|hosp|market/.test(p.id)).map(p=>[p,f.map(x=>reach(x,p.s)[0])]);
+ rows.sort((a,b)=>a[0].g<b[0].g?1:a[0].g>b[0].g?-1:a[0].n<b[0].n?-1:1);const half=Math.ceil(rows.length/2),tb=l=>'<div><div class="wr h"><span>Destination</span><span class="m">BTS Siam</span><span class="m">BTS Nat. Stadium</span><span class="m">MRT Sam Yan</span><span class="m">MRT Si Lom</span></div>'+l.map(([p,d])=>`<div class="wr"><span>${esc(p.n)}</span>${d.map(x=>`<span class="m${x===Math.min(...d)?' best':''}">${mins(x)}</span>`).join('')}</div>`).join('')+'</div>';
+ $('walkgrid').innerHTML=tb(rows.slice(0,half))+tb(rows.slice(half));
+ layers();$('wait').remove();colors();W=0;size();plan(0);
+}
+const ro=new ResizeObserver(size);ro.observe(box);
+const mo=new MutationObserver(colors);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',colors);
+document.fonts?.ready.then(()=>draw());
+const boot=d=>start(d||{}).catch(e=>{$('wait').textContent='The map data did not load. Reload the page to try again.';console.error(e)});
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body></html>
