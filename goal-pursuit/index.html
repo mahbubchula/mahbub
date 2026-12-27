@@ -22,13 +22,12 @@ table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45;marg
 </head><body>
 <style>
 nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 max(3vw,8px)}nav a{color:#111;text-decoration:none;white-space:nowrap;padding:14px 13px 11px;border-bottom:4px solid transparent;font-size:16px;flex:none}nav a[aria-current=page]{border-color:var(--or);font-weight:700}
-.hero{background:#eaf2ff;color:#111;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(30px,4vw,56px)}.hero>div{max-width:1140px;margin:auto}.hero h1{color:var(--blue);font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 14px;max-width:15em}.hero .by{margin:-18px 0 32px;font-size:17px}.hero p{max-width:640px;margin:0 0 34px;font-size:18px}
-.linemap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.linemap li{position:relative;padding:44px 12px 0 0;font-size:15px;line-height:1.4}.linemap li::before{content:"";position:absolute;top:11px;left:0;right:0;height:10px;background:var(--or)}.linemap li:last-child::before{right:auto;width:26px}.linemap li::after{content:"";box-sizing:border-box;position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:#fff;border:7px solid var(--blue)}.linemap b{display:block;font-size:18px}.loopnote{margin:26px 0 0!important;font-size:16px!important}
+.hero{background:#eaf2ff;color:#111;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(30px,4vw,56px)}.hero>div{max-width:1140px;margin:auto}.hero h1{color:var(--blue);font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 14px;max-width:15em}.hero .by{margin:-18px 0 0;font-size:17px}.hero p{max-width:640px;margin:0 0 34px;font-size:18px}
+.linemap{list-style:none;margin:26px 0!important;max-width:none!important;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.linemap li{position:relative;padding:44px 12px 0 0;font-size:15px;line-height:1.4}.linemap li::before{content:"";position:absolute;top:11px;left:0;right:0;height:10px;background:var(--or)}.linemap li:last-child::before{right:auto;width:26px}.linemap li::after{content:"";box-sizing:border-box;position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:#fff;border:7px solid var(--blue)}.linemap b{display:block;font-size:18px}.loopnote{margin:26px 0 0!important;font-size:16px!important}
 @media(max-width:820px){.linemap{display:block}.linemap li{padding:2px 0 20px 50px;min-height:64px}.linemap li::before{top:6px;bottom:-6px;left:11px;right:auto;width:10px;height:auto}.linemap li:last-child::before{display:none}}
 </style>
 <nav aria-label="Main"><a href="#start">Start</a><a href="#paper">The paper</a><a href="#stronger">Review and extension</a><a href="#ai">AI</a><a href="#cases">Examples</a><a href="#uses">Applications</a><a href="#directions">Directions</a><a href="#references">References</a></nav>
-<header class="hero"><div><h1>Do goals drive travel, or follow it?</h1><p>Goal pursuit theory says that every trip serves a goal. But which comes first, the goal or the trip? I follow one Bangkok family through the paper, then ask how the theory can grow and where artificial intelligence can help.</p><p class="by">A review by <b>Mahbub Hassan</b>, Chulalongkorn University</p>
-<ol class="linemap"><li><b>Source</b>School starts at 7:45, so the goal is not Ploy’s own.</li><li><b>Activation</b>Heavy rain makes the school trip matter more.</li><li><b>Belief</b>She trusts the metro more than the expressway.</li><li><b>Feasibility</b>There is one free space at the station.</li><li><b>Choice</b>Car to the station, then the metro.</li><li><b>Feedback</b>“I have always cared about the climate.”</li></ol><p class="loopnote">The last stop is the critical one. Did the climate goal cause the trip, or did the trip create the goal?</p></div></header>
+<header class="hero"><div><h1>Do goals drive travel, or follow it?</h1><p>Goal pursuit theory says that every trip serves a goal. But which comes first, the goal or the trip? I follow one Bangkok family through the paper, then ask how the theory can grow and where artificial intelligence can help.</p><p class="by">A review by <b>Mahbub Hassan</b>, Chulalongkorn University</p></div></header>
 <style>
 .toc{display:flex;flex-wrap:wrap;gap:6px 18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}.toc a{padding:4px 0}.vt{font-size:clamp(32px,5vw,46px);line-height:1.08;margin:44px 0 8px;font-weight:700}
 figure{margin:26px 0;background:#fff;color:#000;border:1px solid var(--line);padding:16px}figure svg{display:block;width:100%;min-width:620px;height:auto;font-family:Tinos,"Times New Roman",Times,serif;fill:#000}figcaption{font:16px/1.45 Tinos,"Times New Roman",serif;color:#000;margin-top:12px;max-width:760px}
@@ -47,14 +46,24 @@ footer{background:#eaf2ff;color:#111;padding:34px max(5vw,16px);font-size:15.5px
 @media(max-width:600px){#jd button{width:17px}.jb>button{padding:8px 12px}#jtext{min-height:8em}.bar{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 3em}.lab{padding:16px}}
 </style>
 <main>
-<section id="v-start"><h2>Follow one morning</h2>
-<p>Ploy lives in Bang Yai and works in Silom, about 30 km away. Her daughter Mali must be at school first. Move through the morning. Every stop shows one idea of the theory at work.</p>
-<div id="journey"></div>
+<section id="v-start"><h2>With thanks to the authors</h2>
+<div class="thanks"><p>This site exists because of the work of <b>Jason Hawkins</b> (University of Calgary) and <b>Omid Armantalab</b> (University of Nebraska Lincoln). I thank them sincerely for the topic, the ideas and the open discussion. Their paper asks a question that travel behaviour research needs, and it invites others to continue the conversation. I also thank Joffre Swait, A. A. J. Marley and the many scholars whose work the paper builds on.</p><p><a href="https://arxiv.org/abs/2606.29145">Read the original paper on arXiv</a></p></div>
 
-<h2>The question behind the paper</h2>
-<p>Artificial intelligence (AI) can predict Ploy&rsquo;s trip. It may even predict it very well. But does it know <strong>why</strong> she travels this way? Would it still be right if the school closed, the fare doubled or a new line opened?</p>
-<p>Hawkins and Armantalab (2026) argue that prediction needs a theory of behaviour. Their example is <strong>goal pursuit theory (GPT)</strong>. It says that people travel to reach goals, that goals become active in certain situations, and that goals compete. Here GPT never means ChatGPT.</p>
-<p>This site is my review of that paper. I first explain it, part by part and figure by figure. I then give my own questions, my arguments and my extension of the theory.</p>
+<h2>The paper</h2>
+<p>The paper is <em>Why Do We Need Travel Behavior Theory in the Age of AI? Multiple Goal Pursuit as an Illustrative Theory</em> (Hawkins &amp; Armantalab, 2026).</p>
+<p><strong>Its question.</strong> Artificial intelligence (AI) can predict a trip. It may even predict it very well. But does it know <strong>why</strong> the person travels this way? Would it still be right if the school closed, the fare doubled or a new line opened?</p>
+<p><strong>Its answer.</strong> The authors argue that prediction needs a theory of behaviour. Their example is <strong>goal pursuit theory (GPT)</strong>. It says that people travel to reach goals, that goals become active in certain situations, and that goals compete. Here GPT never means ChatGPT.</p>
+<p><strong>Its work.</strong> The paper compares GPT with the standard model of choice. It then applies the theory to three decisions: daily activities, buying a vehicle and choosing a home. It ends with steps for doing a GPT study and invites others to test the theory with data.</p>
+<p><a href="#paper">See the whole paper, explained part by part</a></p>
+
+<h2>Where I start</h2>
+<p>I begin with one question that the paper leaves open. <strong>Which comes first, the goal or the trip?</strong></p>
+<p>I follow the goals of Ploy, a mother who commutes in Bangkok, through six stops on a metro line. The first five lead to the trip. The last one looks back.</p>
+<ol class="linemap"><li><b>Source</b>School starts at 7:45, so the goal is not Ploy’s own.</li><li><b>Activation</b>Heavy rain makes the school trip matter more.</li><li><b>Belief</b>She trusts the metro more than the expressway.</li><li><b>Feasibility</b>There is one free space at the station.</li><li><b>Choice</b>Car to the station, then the metro.</li><li><b>Feedback</b>“I have always cared about the climate.”</li></ol>
+
+<p>The last stop is the critical one. Did the climate goal cause the trip, or did the trip create the goal? From this question I build my review, my arguments and my extension of the theory.</p>
+<p><a href="#stronger">Go to my review and extension</a></p>
+
 <h2>The household</h2>
 <p>The same family appears on every page. The family and its numbers are illustrative.</p>
 <div class="family">
@@ -68,8 +77,9 @@ footer{background:#eaf2ff;color:#111;padding:34px max(5vw,16px);font-size:15.5px
 <div id="heat"></div>
 
 <p>No row is dark from left to right. <strong>No mode serves every goal.</strong> This simple fact is the root of goal conflict, and it explains why one person may choose differently on different days.</p>
-<h2>With thanks to the authors</h2>
-<div class="thanks"><p>This site exists because of the work of <b>Jason Hawkins</b> (University of Calgary) and <b>Omid Armantalab</b> (University of Nebraska Lincoln). I thank them sincerely for the topic, the ideas and the open discussion. Their paper asks a question that travel behaviour research needs, and it invites others to continue the conversation. I also thank Joffre Swait, A. A. J. Marley and the many scholars whose work the paper builds on.</p><p><a href="https://arxiv.org/abs/2606.29145">Read the original paper on arXiv</a></p></div></section>
+<h2>Follow one morning</h2>
+<p>Ploy lives in Bang Yai and works in Silom, about 30 km away. Her daughter Mali must be at school first. Move through the morning. Every stop shows one idea of the theory at work.</p>
+<div id="journey"></div></section>
 <section id="v-paper"><h1 class="vt">The paper, concept by concept</h1><div class="toc"></div><h2>Section 1. Why prediction is not enough</h2>
 <p><strong>The opening claim.</strong> In a committee meeting, a chair predicted that AI would replace traditional travel models. The authors disagree. A model may predict well and still explain nothing (Hawkins &amp; Armantalab, 2026).</p>
 <div class="scroll"><table class="stack">
