@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14",
+  "lastUpdated": "2026-12-28",
   "authorNote": "An asterisk (*) denotes corresponding author.",
   "profiles": {
     "scholar": "https://scholar.google.com/citations?hl=en&user=PGwRExQAAAAJ",
@@ -697,6 +697,48 @@
         "icon": "scan-search",
         "label": "XAI for Safety",
         "theme": "safety"
+      }
+    },
+    {
+      "id": "accepted-2026-eassist-bicycle-fatality",
+      "category": "accepted-journal",
+      "year": 2026,
+      "title": "When bicycle crashes turn fatal: Comparing e-assist and conventional bicycle riders in Japan using doubly robust estimation and explainable machine learning",
+      "authors": "Islam, M. K.*; Hassan, M.*",
+      "venue": "Frontiers in Public Health",
+      "details": "Accepted for publication",
+      "doi": "",
+      "doiStatus": "not-assigned",
+      "topics": [
+        "Bicycle safety",
+        "Causal inference",
+        "Explainable AI"
+      ],
+      "visual": {
+        "icon": "bike",
+        "label": "Cycling Safety",
+        "theme": "safety"
+      }
+    },
+    {
+      "id": "accepted-2026-my-pbq",
+      "category": "accepted-journal",
+      "year": 2026,
+      "title": "Development and validation of the Malaysian Pedestrian Behavior Questionnaire (MY-PBQ)",
+      "authors": "Hassan, M.*; Turjo, T. D.; Islam, M. K.*; Haque, M. E.",
+      "venue": "Transportation Research Part F: Traffic Psychology and Behaviour",
+      "details": "Accepted for publication",
+      "doi": "",
+      "doiStatus": "not-assigned",
+      "topics": [
+        "Pedestrian behaviour",
+        "Road safety",
+        "Behaviour questionnaire"
+      ],
+      "visual": {
+        "icon": "signpost",
+        "label": "Pedestrian Behaviour",
+        "theme": "behaviour"
       }
     },
     {
