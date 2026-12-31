@@ -57,6 +57,30 @@
   ],
   "publications": [
     {
+      "id": "journal-2027-my-pbq",
+      "category": "published-journal",
+      "year": 2027,
+      "title": "Development and validation of the Malaysian Pedestrian Behavior Questionnaire (MY-PBQ)",
+      "authors": "Hassan, M.*; Turjo, T. D.; Islam, M. K.*; Haque, M. E.",
+      "venue": "Transportation Research Part F: Traffic Psychology and Behaviour",
+      "details": "125, 103952",
+      "doi": "10.1016/j.trf.2026.103952",
+      "topics": [
+        "Pedestrian behaviour",
+        "Road safety",
+        "Behaviour questionnaire"
+      ],
+      "visual": {
+        "icon": "signpost",
+        "label": "Pedestrian Behaviour",
+        "theme": "behaviour"
+      },
+      "labTopics": [
+        "safety",
+        "transit"
+      ]
+    },
+    {
       "id": "journal-2026-shadow-driving",
       "category": "published-journal",
       "year": 2026,
@@ -826,31 +850,6 @@
         "safety",
         "transit",
         "ai"
-      ]
-    },
-    {
-      "id": "accepted-2026-my-pbq",
-      "category": "accepted-journal",
-      "year": 2026,
-      "title": "Development and validation of the Malaysian Pedestrian Behavior Questionnaire (MY-PBQ)",
-      "authors": "Hassan, M.*; Turjo, T. D.; Islam, M. K.*; Haque, M. E.",
-      "venue": "Transportation Research Part F: Traffic Psychology and Behaviour",
-      "details": "Accepted for publication",
-      "doi": "",
-      "doiStatus": "not-assigned",
-      "topics": [
-        "Pedestrian behaviour",
-        "Road safety",
-        "Behaviour questionnaire"
-      ],
-      "visual": {
-        "icon": "signpost",
-        "label": "Pedestrian Behaviour",
-        "theme": "behaviour"
-      },
-      "labTopics": [
-        "safety",
-        "transit"
       ]
     },
     {
