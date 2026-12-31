@@ -45,6 +45,7 @@
        Put the file in the covers folder next to the publishers folder, then add for example:
        'Transport Policy': 'transport-policy.jpg'   The picture then replaces the drawn cover. */
     var REAL_COVERS = {
+        'Transportation Research Interdisciplinary Perspectives': 'transportation-research-interdisciplinary-perspectives.png'
     };
     /* conferences and books: [text to look for, short name, publisher, artwork, dark, bright] */
     var OTHERS = [
@@ -153,7 +154,7 @@
     /* options: line (volume, article number), year, mini (only the short name) */
     function html(j, o) {
         o = o || {};
-        if (REAL_COVERS[j.name]) return '<span class="jc" aria-hidden="true"><span class="jc-face jc-real"><img src="' + esc(new URL('../covers/' + REAL_COVERS[j.name], LOGOS).href) + '" alt="" loading="lazy"></span></span>';
+        if (REAL_COVERS[j.name]) return '<span class="jc' + (o.mini ? ' jc-mini' : '') + '" aria-hidden="true"><span class="jc-face jc-real"><img src="' + esc(new URL('../covers/' + REAL_COVERS[j.name], LOGOS).href) + '" alt="" loading="lazy"></span></span>';
         /* conferences and books share one general cover per publisher */
         var general = j.kind === 'Proceedings' || j.kind === 'Book', base = GENERAL[j.pub];
         if (general && base) j = Object.assign({}, j, base);
