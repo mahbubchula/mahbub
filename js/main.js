@@ -290,7 +290,7 @@ function initCounterAnimation() {
 function animateCounter(element) {
     const target = parseInt(element.getAttribute('data-count'), 10);
     const duration = parseInt(element.getAttribute('data-duration'), 10) || 2000;
-    const suffix = element.getAttribute('data-suffix') || '+';
+    const suffix = element.getAttribute('data-suffix') || '';
     
     const startTime = performance.now();
     const startValue = 0;
