@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-31",
   "authorNote": "An asterisk (*) denotes corresponding author.",
   "profiles": {
     "scholar": "https://scholar.google.com/citations?hl=en&user=PGwRExQAAAAJ",
@@ -139,11 +139,11 @@
     {
       "id": "journal-2026-carbon-aware-v2g",
       "category": "published-journal",
-      "year": 2026,
+      "year": 2027,
       "title": "Carbon-aware vehicle-to-grid scheduling for energy-efficient electric mobility: Quantifying the incremental value of bidirectionality",
       "authors": "Almajed, M.; Hassan, M.; Ray, S. C.; Islam, M. A.*; Haque, M. E.; Haque, A. U.",
       "venue": "Energy Engineering",
-      "details": "",
+      "details": "124(3), 3",
       "doi": "10.32604/ee.2026.092008",
       "topics": [
         "Vehicle-to-grid",
