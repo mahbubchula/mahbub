@@ -22,6 +22,17 @@
 .jc-mini.jc-general .jc-face { padding-right: 6cqw; } .jc-mini .jc-big { margin-top: 4cqw; }
 .jc-real { padding: 0; background: #fff; } .jc-real img { width: 100%; height: 100%; object-fit: cover; }
 
+/* white covers with the publisher's logo */
+.jc-brand .jc-face { color: var(--dark); background: #fff; }
+.jc-brand .jc-face::before { background: linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.5) 55%, rgba(0,0,0,.12)); }
+.jc-brand .jc-word { display: block; color: inherit; font-size: var(--word); letter-spacing: -.01em; }
+.jc-brand .jc-big { margin-top: 4cqw; } .jc-brand .jc-big .jc-logo { --h: min(22cqw, calc(78cqw / var(--ratio))); }
+.jc-brand .jc-sub { color: inherit; font-size: 7cqw; } .jc-brand .jc-name { margin-top: 5cqw; }
+.jc-brand .jc-title { position: relative; z-index: 1; display: block; width: 78cqw; margin-top: 6cqw; }
+.jc-panel { position: absolute; inset: auto 0 0 0; height: 62cqw; overflow: hidden; background: var(--dark); } .jc-panel img { width: 100%; height: 100%; object-fit: cover; }
+.jc-brand .jc-foot { color: #fff; }
+.jc-mini.jc-brand .jc-face { padding: 10cqw 5cqw 5cqw 12cqw; } .jc-mini.jc-brand .jc-word { font-size: 14cqw; } .jc-mini.jc-brand .jc-sub { font-size: 9cqw; }
+
 /* shelf of journals */
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 30px 24px; margin: 0; padding: 0; list-style: none; }
 .shelf button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }

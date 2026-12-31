@@ -45,7 +45,31 @@
        Put the file in the covers folder next to the publishers folder, then add for example:
        'Transport Policy': 'transport-policy.jpg'   The picture then replaces the drawn cover. */
     var REAL_COVERS = {
-        'Transportation Research Interdisciplinary Perspectives': 'transportation-research-interdisciplinary-perspectives.png'
+        'Transportation Research Interdisciplinary Perspectives': 'transportation-research-interdisciplinary-perspectives.png',
+        'Transportation Research Part F: Traffic Psychology and Behaviour': 'tr-part-f.webp',
+        'Results in Engineering': 'results-in-engineering.webp',
+        'Transport Policy': 'transport-policy.webp',
+        'Journal of Urban Mobility': 'journal-of-urban-mobility.webp',
+        'Journal of Public Transportation': 'journal-of-public-transportation.webp',
+        'Energy Conversion and Management: X': 'energy-conversion-and-management-x.webp',
+        'Archives of Computational Methods in Engineering': 'archives-of-computational-methods.webp',
+        'Discover Civil Engineering': 'discover-civil-engineering.webp',
+        'Journal of Transformative Technologies and Sustainable Development': 'transformative-technologies.webp',
+        'Energy Engineering': 'energy-engineering.webp',
+        'Computer Modeling in Engineering & Sciences': 'cmes.webp',
+        'Computers, Materials & Continua': 'cmc.webp'
+    };
+    /* Journals without a cover picture: a white cover with the publisher's logo in its own colour.
+       'title' and 'tile' are pictures in the covers folder. */
+    var BRAND_COVERS = {
+        'Scientific Reports': { ink: '#111111', sub: 'nature portfolio' },
+        'Future Transportation': { ink: '#0b3a20', title: 'future-transportation-name.png', tile: 'future-transportation-tile.png' },
+        'IEEE Access': { ink: '#00629b' },
+        'Frontiers in Future Transportation': { ink: '#2b1d52' },
+        'Frontiers in Sustainable Cities': { ink: '#0f3b3a' },
+        'Frontiers in Public Health': { ink: '#6a1f1f' },
+        'ASEAN Journal of Scientific and Technological Reports': { ink: '#12305a' },
+        'International Journal of Integrated Engineering': { ink: '#1b2f4a' }
     };
     /* conferences and books: [text to look for, short name, publisher, artwork, dark, bright] */
     var OTHERS = [
@@ -155,6 +179,15 @@
     function html(j, o) {
         o = o || {};
         if (REAL_COVERS[j.name]) return '<span class="jc' + (o.mini ? ' jc-mini' : '') + '" aria-hidden="true"><span class="jc-face jc-real"><img src="' + esc(new URL('../covers/' + REAL_COVERS[j.name], LOGOS).href) + '" alt="" loading="lazy"></span></span>';
+        var brand = BRAND_COVERS[j.name];
+        if (brand) {
+            var file = function (f) { return esc(new URL('../covers/' + f, LOGOS).href); };
+            return '<span class="jc jc-brand' + (o.mini ? ' jc-mini' : '') + '" style="--dark:' + brand.ink + ';--bright:' + j.bright + ';--size:' + (j.name.length > 40 ? 8 : 10) + 'cqw;--word:' + ((j.publisher.word || '').length > 20 ? 7 : 10) + 'cqw" aria-hidden="true"><span class="jc-face">' +
+                (brand.title ? '<img class="jc-title" src="' + file(brand.title) + '" alt="">' :
+                    '<span class="jc-big">' + logo(j.publisher) + '</span>' + (brand.sub ? '<span class="jc-sub">' + esc(brand.sub) + '</span>' : o.mini ? '' : '<span class="jc-name">' + esc(j.name) + '</span>')) +
+                '<span class="jc-panel">' + (brand.tile ? '<img src="' + file(brand.tile) + '" alt="">' : '<svg viewBox="0 200 300 200" preserveAspectRatio="xMidYMax slice">' + ART[j.art](random(j.name)) + '</svg>') + '</span>' +
+                (o.mini ? '' : '<span class="jc-foot"><span>' + esc(o.line || j.publisher.name) + '</span><span>' + esc(o.year || '') + '</span></span>') + '</span></span>';
+        }
         /* conferences and books share one general cover per publisher */
         var general = j.kind === 'Proceedings' || j.kind === 'Book', base = GENERAL[j.pub];
         if (general && base) j = Object.assign({}, j, base);
