@@ -10,7 +10,7 @@
     <meta property="og:description" content="Research publications in road safety, intelligent mobility, sustainable transport, and explainable AI.">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
-    <link rel="stylesheet" href="../css/style.css?v=20261004">
+    <link rel="stylesheet" href="../css/style.css?v=20261231">
     <link rel="stylesheet" href="../css/components.css?v=20261004">
     <link rel="stylesheet" href="../css/animations.css?v=20261004">
     <link rel="stylesheet" href="../css/pages.css?v=20261004">
@@ -20,7 +20,11 @@
     <meta name="theme-color" content="#0B2545">
     <meta property="og:image" content="https://mahbubchula.github.io/mahbub/assets/images/profile-new.jpg">
     <link rel="stylesheet" href="../css/theme-academic.css?v=20261004">
-    <link rel="stylesheet" href="../css/theme-brand.css?v=20261112">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../css/theme-brand.css?v=20261231">
+    <link rel="stylesheet" href="../css/theme-lab.css?v=20261231">
+    <link rel="stylesheet" href="../css/family.css?v=20261231">
+    <link rel="stylesheet" href="../css/journal-covers.css?v=20261231">
 </head>
 <body>
     <script src="../js/theme-init.js"></script>
@@ -44,6 +48,7 @@
                 <li><a href="teaching.html" class="nav-link">Teaching</a></li>
                 <li><a href="team.html" class="nav-link">Team</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="https://bdeshilab.github.io/" class="nav-link nav-lab">Our lab</a></li>
             </ul>
             <div class="nav-actions">
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode">
@@ -87,9 +92,23 @@
                         <span class="section-kicker">SCHOLARLY OUTLETS</span>
                         <h2 id="publisherHeading">Published and accepted with</h2>
                     </div>
-                    <p>A selective publisher-level view keeps the record readable; individual venues appear on every publication card.</p>
+                    <p>The publishers behind my journal articles, conference papers and book chapter.</p>
                 </div>
                 <div class="publisher-strip" id="publisherStrip"></div>
+            </div>
+        </section>
+
+        <section class="section journal-shelf" aria-labelledby="shelfHeading">
+            <div class="container">
+                <div class="section-heading-row">
+                    <div>
+                        <span class="section-kicker">ON THE SHELF</span>
+                        <h2 id="shelfHeading"><span id="journalCount">21</span> journals</h2>
+                    </div>
+                    <p>Choose a cover to see my papers in that journal.</p>
+                </div>
+                <ul class="shelf" id="journalShelf"></ul>
+                <p class="shelf-note">Covers are drawn for this website. They are not the publishers’ own cover artwork. Logos belong to their owners.</p>
             </div>
         </section>
 
@@ -185,13 +204,16 @@
                 <div class="footer-column"><h5 class="footer-title">Academic</h5><ul class="footer-links"><li><a href="teaching.html">Teaching</a></li><li><a href="team.html">B'deshi Emerging Research Lab</a></li><li><a href="certificates.html">Selected credentials</a></li></ul></div>
                 <div class="footer-column"><h5 class="footer-title">Connect</h5><ul class="footer-links"><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://www.linkedin.com/company/bdeshi-lab/" target="_blank" rel="noopener">Team on LinkedIn</a></li></ul></div>
             </div>
-            <div class="footer-bottom"><p>&copy; 2026 Mahbub Hassan.</p><p>Research · Analytics · Impact</p></div>
+            <div class="footer-bottom"><p>&copy; 2027 Mahbub Hassan · Transportation Engineering Division, Department of Civil Engineering, Chulalongkorn University, Bangkok</p><p>Research · Analytics · Impact</p></div>
         </div>
     </footer>
 
     <button class="scroll-top" aria-label="Scroll to top"><i data-lucide="chevron-up"></i></button>
     <script src="../js/main.js?v=20261004"></script>
-    <script src="../js/publications.js?v=20261004"></script>
+    <script src="../js/journal-covers.js?v=20261231" data-logos="../assets/images/publishers/"></script>
+    <script src="../js/publications.js?v=20261231b"></script>
+    <script src="../js/cite.js?v=20261231"></script>
     <script src="../js/site-data.js?v=20261004"></script>
+    <script src="../js/motion.js?v=20261231"></script>
 </body>
 </html>

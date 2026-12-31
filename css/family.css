@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Family layer shared by the personal and the lab site (same file in both):
+   living road, reading-progress car, cursor light and page transitions.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation-duration: .18s; }
+    ::view-transition-new(root) { animation-duration: .32s; }
+    .theme-wipe::view-transition-old(root), .theme-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+}
+.road-progress { position: fixed; inset: 0 0 auto; height: 4px; z-index: 9990; pointer-events: none; --p: 0; }
+.road-progress i { position: absolute; inset: 0; background: linear-gradient(90deg, #f97316, #ff9d45); transform: scaleX(var(--p)); transform-origin: left; }
+.road-progress b { position: absolute; top: 1px; left: calc(var(--p) * (100% - 22px)); width: 22px; height: 10px; border-radius: 4px 5px 5px 4px; background: #f97316; box-shadow: inset -7px 0 0 -3px #0b2545, 0 2px 8px rgba(11,37,69,.4); opacity: calc(var(--p) * 60); }
+
+.has-light { background-image: radial-gradient(260px circle at var(--mx) var(--my), rgba(249,115,22,.13), transparent 70%) !important; }
+
+.flow { color: #dbe4f1; font-family: "Plus Jakarta Sans", system-ui, sans-serif; display: grid; gap: 18px; min-width: 0; }
+.flow > * { min-width: 0; }
+.flow-stage { position: relative; }
+.flow-road { display: block; width: 100%; aspect-ratio: 1.75; cursor: pointer; touch-action: manipulation; }
+.flow-hint { position: absolute; left: 0; right: 0; bottom: -4px; margin: 0; text-align: center; font-size: .84rem; color: #c9d5e6 !important; transition: opacity .4s; pointer-events: none; }
+.flow-hint.is-done { opacity: 0; }
+.flow-panel { display: grid; gap: 16px; }
+.flow-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; }
+.flow-read div { display: flex; align-items: baseline; gap: 8px; }
+.flow-read b { font-size: 1.9rem; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; min-width: 1.25em; text-align: right; }
+.flow-read span { font-size: .86rem; color: #b9c6d8; }
+.flow-read p { flex-basis: 100%; margin: 4px 0 0; font-weight: 700; font-size: .95rem; color: #c4dbf6 !important; }
+.flow-read p::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 9px; background: currentColor; }
+.flow-read p.is-jam { color: #ff9d45 !important; }
+.flow-ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; }
+.flow-ctl label { display: grid; gap: 8px; font-size: .86rem; font-weight: 600; color: #dbe4f1; }
+.flow-ctl label span { display: flex; justify-content: space-between; gap: 8px; }
+.flow-ctl output { color: #fff; font-weight: 800; }
+.flow-ctl input { width: 100%; accent-color: #f97316; height: 24px; margin: 0; cursor: pointer; }
+.flow-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.flow-btn { font: inherit; font-size: .9rem; font-weight: 700; padding: 11px 20px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+.flow-btn:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+.flow-btn:active { transform: scale(.96); }
+.flow-go { background: #f97316; border-color: #f97316; color: #061830; }
+.flow-go:hover { background: #ff9d45; border-color: #ff9d45; }
+.flow-btn:focus-visible, .flow-ctl input:focus-visible { outline: 3px solid #ffb36b; outline-offset: 3px; }
+.flow-strip { margin: 0; }
+.flow-strip figcaption { font-size: .92rem; line-height: 1.55; color: #b9c6d8; margin-bottom: 12px; max-width: 62ch; }
+.flow-strip figcaption b { color: #fff; }
+.flow-strip canvas { display: block; width: 100%; height: 190px; border-radius: 12px; background: #04122a; border: 1px solid rgba(255,255,255,.1); }
+.flow-axis { display: flex; justify-content: space-between; font-size: .78rem; color: #9fb0c8; margin-top: 6px; }
+.flow-note { margin: 0; font-size: .78rem; line-height: 1.5; color: #9fb0c8 !important; }
+@media (min-width: 981px) {
+    .flow-full { grid-template-columns: 1.25fr .75fr; column-gap: 48px; align-items: center; }
+    .flow-full .flow-strip, .flow-full .flow-note { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) { .flow-ctl { grid-template-columns: 1fr; } .flow-road { aspect-ratio: 1.45; } }

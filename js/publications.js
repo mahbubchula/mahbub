@@ -32,9 +32,17 @@
         }).join('; ');
     }
 
+    function citation(publication) {
+        const authors = publication.authors.replaceAll('*', '').split(';').map((author) => author.trim()).filter(Boolean);
+        const names = authors.length > 1 ? `${authors.slice(0, -1).join(', ')}, & ${authors.at(-1)}` : authors[0];
+        const accepted = publication.category === 'accepted-journal';
+        const source = [publication.category === 'conference' || publication.category === 'book-chapter' ? `In ${publication.venue}` : publication.venue, accepted ? '' : publication.details].filter(Boolean).join(', ');
+        const link = accepted ? 'Accepted for publication.' : publication.doi ? `https://doi.org/${publication.doi}` : '';
+        return `${names} (${publication.year}). ${publication.title}. ${source.replace(/\.$/, '')}. ${link}`.trim();
+    }
+
     function publicationCard(publication) {
         const categoryLabel = CATEGORY_LABELS[publication.category] || publication.category;
-        const visual = publication.visual || {};
         const topics = (publication.topics || [])
             .map((topic) => `<span class="publication-topic">${escapeHtml(topic)}</span>`)
             .join('');
@@ -53,14 +61,10 @@
             doiAction = `<a class="publication-doi" href="${escapeHtml(articleUrl)}" target="_blank" rel="noopener"><i data-lucide="external-link"></i> ${actionLabel}</a>`;
         }
 
+        const journal = JournalCovers.find(publication.venue);
         const cover = publication.image
             ? `<img class="publication-cover-image" src="${escapeHtml(publication.image)}" alt="Research visual for ${escapeHtml(publication.title)}" loading="lazy">`
-            : `<div class="publication-cover-art theme-${escapeHtml(visual.theme || 'systems')}" role="img" aria-label="Topic visual: ${escapeHtml(visual.label || categoryLabel)}">
-                    <span class="cover-year">${publication.year}</span>
-                    <i data-lucide="${escapeHtml(visual.icon || 'file-text')}"></i>
-                    <span class="cover-label">${escapeHtml(visual.label || categoryLabel)}</span>
-                    <span class="cover-lines" aria-hidden="true"></span>
-               </div>`;
+            : JournalCovers.html(journal, { year: publication.year, line: publication.category === 'accepted-journal' ? 'Accepted' : journal.publisher.name });
 
         return `
             <article class="publication-card" data-category="${escapeHtml(publication.category)}">
@@ -74,7 +78,7 @@
                     <p class="publication-authors">${formatAuthors(publication.authors)}</p>
                     <p class="publication-venue"><i data-lucide="book-open"></i><span>${venueDetails}</span></p>
                     <div class="publication-topics">${topics}</div>
-                    <div class="publication-card-action">${doiAction}</div>
+                    <div class="publication-card-action">${doiAction}<button type="button" class="cite-btn" data-cite="${escapeHtml(citation(publication))}" aria-label="Copy citation: ${escapeHtml(publication.title)}">Copy citation</button></div>
                 </div>
             </article>`;
     }
@@ -97,6 +101,10 @@
     function visiblePublications() {
         const query = state.query.toLowerCase().trim();
         const filtered = state.publications.filter((item) => {
+            /* choosing a cover on the shelf searches for that exact journal */
+            if (JournalCovers.isJournal(query)) {
+                return JournalCovers.plain(item.venue) === query && (state.filter === 'all' || item.category === state.filter);
+            }
             const categoryMatch = state.filter === 'all' || item.category === state.filter;
             const searchable = [
                 item.title,
@@ -131,12 +139,42 @@
         if (window.lucide) window.lucide.createIcons();
     }
 
+    function publisherLogo(publisher) {
+        const known = JournalCovers.publishers[publisher.class];
+        /* the Nature Portfolio entry has no free logo of its own, so its name is set in type */
+        return known && known.logo && publisher.class !== 'nature' ? JournalCovers.logo(known) : `<b class="jc-word">${escapeHtml(publisher.name)}</b>`;
+    }
+
+    function renderShelf() {
+        const counts = new Map();
+        state.publications.filter((item) => /journal/.test(item.category)).forEach((item) => counts.set(item.venue, (counts.get(item.venue) || 0) + 1));
+        const shelf = document.getElementById('journalShelf');
+        document.getElementById('journalCount').textContent = counts.size;
+        shelf.innerHTML = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([venue, count]) => {
+            const label = `${count} ${count === 1 ? 'paper' : 'papers'}`;
+            return `<li><button type="button" data-journal="${escapeHtml(venue)}" aria-label="${escapeHtml(venue)}, show ${label}">${JournalCovers.html(JournalCovers.find(venue))}<span class="shelf-count">${label}</span></button></li>`;
+        }).join('');
+        shelf.addEventListener('click', (event) => {
+            const button = event.target.closest('button');
+            if (!button) return;
+            showJournal(button.dataset.journal).focus({ preventScroll: true });
+        });
+    }
+
+    function showJournal(name) {
+        document.querySelector('.publication-filter[data-filter="all"]').click();
+        const search = document.getElementById('publicationSearch');
+        search.value = state.query = name;
+        renderPublications();
+        document.querySelector('.publication-library').scrollIntoView();
+        return search;
+    }
+
     function renderPublishers(publishers) {
         const container = document.getElementById('publisherStrip');
         container.innerHTML = publishers.map((publisher) => `
             <a class="publisher-mark publisher-${escapeHtml(publisher.class)}" href="${escapeHtml(publisher.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(publisher.name)}">
-                <span class="publisher-monogram">${escapeHtml(publisher.mark)}</span>
-                <span>${escapeHtml(publisher.name)}</span>
+                <span class="pub-logo">${publisherLogo(publisher)}</span>
             </a>`
         ).join('');
     }
@@ -182,7 +220,11 @@
             renderPublishers(data.publishers || []);
             renderReviewThemes(data.underReviewThemes || []);
             bindControls();
+            renderShelf();
             renderPublications();
+            /* the covers on the home page link here with ?journal=Name */
+            const wanted = new URLSearchParams(location.search).get('journal');
+            if (wanted && JournalCovers.isJournal(wanted)) showJournal(wanted);
         } catch (error) {
             console.error('Could not load publication data:', error);
             document.getElementById('publicationResultCount').textContent = 'Publication data could not be loaded.';
