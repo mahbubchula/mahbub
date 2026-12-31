@@ -8,7 +8,8 @@
             var t = document.createElement('textarea'); t.value = b.dataset.cite; t.style.position = 'fixed'; t.style.opacity = '0';
             document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* shown below */ } t.remove(); b.focus();
         }
+        b.dataset.label = b.dataset.label || b.textContent;
         b.textContent = ok ? 'Copied' : 'Could not copy'; b.classList.toggle('is-done', ok);
-        clearTimeout(b.timer); b.timer = setTimeout(function () { b.textContent = 'Copy citation'; b.classList.remove('is-done'); }, 2200);
+        clearTimeout(b.timer); b.timer = setTimeout(function () { b.textContent = b.dataset.label; b.classList.remove('is-done'); }, 2200);
     });
 })();
