@@ -34,6 +34,18 @@ Valid `category` values:
 
 The totals, filters, search results, and ordering are calculated automatically.
 
+## This list also feeds the lab website
+
+https://bdeshilab.github.io/ reads this same file, so a paper is added here once and appears on both websites. The lab website shows it within about 10 minutes.
+
+Optional fields used only by the lab website:
+
+- `"labTopics": ["safety", "transit"]` chooses the topic filters: `ai`, `safety`, `transit`, `energy`. Without it, the lab website chooses from the title and topics.
+- `"labPaper": true` shows the "Lab paper" label.
+- `"editors": "A. Editor, & B. Editor"` shows the editors of a book.
+
+The lab website also holds a built-in copy for visitors who cannot reach this file. To refresh it, run `node refresh-backup.js` in the lab website folder.
+
 ## Accepted papers and inactive DOIs
 
 For an accepted paper with an assigned but inactive DOI, include:
