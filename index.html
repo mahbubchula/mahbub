@@ -71,6 +71,8 @@
     <link rel="stylesheet" href="css/theme-brand.css?v=20261231">
     <link rel="stylesheet" href="css/theme-lab.css?v=20261231">
     <link rel="stylesheet" href="css/family.css?v=20261231">
+    <link rel="stylesheet" href="css/highlights.css?v=20261231c">
+    <link rel="stylesheet" href="css/choice-city.css?v=20261231e">
     <link rel="stylesheet" href="css/journal-covers.css?v=20261231g">
 </head>
 
@@ -226,65 +228,48 @@
         </div>
     </section>
 
-    <!-- Research themes -->
-    <section class="home-section" id="research-themes">
+    <!-- Highlights -->
+    <section class="highlights" id="highlights">
         <div class="container">
             <header class="home-section-head">
-                <p class="eyebrow">Research programme</p>
-                <h2>Questions I work on</h2>
-                <p>Six connected themes, linked by a commitment to transparent, reproducible and policy-relevant methods.</p>
+                <p class="eyebrow">Highlights</p>
+                <h2>Start with these</h2>
             </header>
-
-            <ol class="themes-grid">
-                <li class="theme-card animate-on-scroll">
-                    <span class="theme-num">01</span>
-                    <h3>Road safety &amp; driver behaviour</h3>
-                    <p>Crash-severity modelling, risky driving and riding intention, fatigue and the working conditions of professional drivers.</p>
-                    <span class="theme-methods">Crash data &middot; JD-R &middot; MRBQ</span>
-                </li>
-                <li class="theme-card animate-on-scroll">
-                    <span class="theme-num">02</span>
-                    <h3>Explainable AI for transport</h3>
-                    <p>Interpretable machine learning that shows <em>why</em> a model predicts risk, and tests whether those explanations are stable.</p>
-                    <span class="theme-methods">XGBoost &middot; SHAP &middot; LIME</span>
-                </li>
-                <li class="theme-card animate-on-scroll">
-                    <span class="theme-num">03</span>
-                    <h3>Large language models in transportation</h3>
-                    <p>Mapping how LLMs are used across the field and building LLM-assisted tools for analysis, policy and decision support.</p>
-                    <span class="theme-methods">LLMs &middot; RAG &middot; Bibliometrics</span>
-                </li>
-                <li class="theme-card animate-on-scroll">
-                    <span class="theme-num">04</span>
-                    <h3>Intelligent transportation systems</h3>
-                    <p>Adaptive traffic-signal control, IoT, edge AI and microsimulation for safer and more efficient networks.</p>
-                    <span class="theme-methods">SUMO &middot; VISSIM &middot; TinyML</span>
-                </li>
-                <li class="theme-card animate-on-scroll">
-                    <span class="theme-num">05</span>
-                    <h3>Travel behaviour &amp; technology adoption</h3>
-                    <p>Why people adopt Mobility-as-a-Service, e-mobility and new transport modes, especially in emerging economies.</p>
-                    <span class="theme-methods">PLS-SEM &middot; fsQCA &middot; Mode choice</span>
-                </li>
-                <li class="theme-card animate-on-scroll">
-                    <span class="theme-num">06</span>
-                    <h3>Sustainable mobility</h3>
-                    <p>EV charging equity, public transport and emissions policy, evaluated through transparent scenario analysis.</p>
-                    <span class="theme-methods">EV equity &middot; Transit &middot; Policy</span>
-                </li>
-            </ol>
+            <div class="hl-grid">
+                <a class="hl hl-paper" data-newest href="pages/publications.html">
+                    <span class="hl-cover"></span>
+                    <div class="hl-text"><span class="hl-tag">Newest paper</span><h3>Journal and conference papers on how people travel</h3><p>Road safety, travel choice and AI for transport</p><span class="hl-go">See all papers</span></div>
+                </a>
+                <a class="hl hl-photo hl-award" href="pages/about.html">
+                    <img src="assets/images/highlights/award.webp" alt="Mahbub Hassan receiving the Best International Student award at UniMAP" width="960" height="691" loading="lazy">
+                    <div class="hl-body"><h3>Awards and scholarship</h3>
+                    <ul><li>Best Paper Award (2nd place), ICSM 2025</li><li>Full graduate scholarship, Chulalongkorn University</li><li>Best International Student, UniMAP</li></ul></div>
+                </a>
+                <a class="hl hl-photo hl-map" href="chula-mobility-map/">
+                    <img src="assets/images/highlights/map.webp" alt="Map of Chulalongkorn University with coloured shuttle loops and train lines" width="900" height="724" loading="lazy">
+                    <div class="hl-body"><span class="hl-tag">Free tool</span><h3>Chulalongkorn Mobility Map</h3><p>Plan a trip on campus by shuttle, train or on foot.</p><span class="hl-go">Open the map</span></div>
+                </a>
+                <a class="hl hl-photo hl-teach" href="pages/teaching.html">
+                    <img src="assets/images/highlights/teaching.webp" alt="Mahbub Hassan giving a lecture on the functions of roads" width="900" height="675" loading="lazy">
+                    <div class="hl-body"><span class="hl-tag">Teaching</span><h3>Free courses for researchers</h3><p>Research methods, machine learning, explainable AI and PLS-SEM.</p><span class="hl-go">Start learning</span></div>
+                </a>
+                <a class="hl hl-lab" href="https://bdeshilab.github.io/">
+                    <span class="hl-figures"><span><b>30+</b>students mentored</span><span><b>11</b>countries</span></span>
+                    <span class="hl-tag">My research lab</span><h3>B&rsquo;deshi Emerging Research Lab</h3><p>I founded it in 2023 to give students a real path into research.</p><span class="hl-go">Visit the lab</span>
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- Living road: interactive traffic simulation -->
-    <section class="living-road" id="living-road">
+    <!-- Travel choice city: interactive simulation -->
+    <section class="living-road travel-choice" id="travel-choice">
         <div class="container">
             <header class="home-section-head">
                 <p class="eyebrow">Try it yourself</p>
-                <h2>One tap on the brakes can jam a whole road</h2>
-                <p>Brake a single car and watch a traffic jam appear with no crash and no roadworks. Then add fast-reacting cars and see whether the road recovers. I study this effect in <a class="text-link" href="https://doi.org/10.1109/i-coste68047.2025.11467217" target="_blank" rel="noopener">my work on stop-and-go waves</a>.</p>
+                <h2>What would make you leave the car at home?</h2>
+                <p>Everyone in this small city must choose: car, bus or metro. Change the prices, the buses or the metro, and watch people choose again. Then see why they switched. I use the same idea, explainable AI, in <a class="text-link" href="https://doi.org/10.1038/s41598-026-56550-1" target="_blank" rel="noopener">my work on how people choose to travel</a>.</p>
             </header>
-            <div data-flow></div>
+            <div data-choice-city></div>
         </div>
     </section>
 
@@ -413,6 +398,56 @@
         </div>
         <ul class="coverflow"></ul>
         <p class="container shelf-note">Original covers and logos belong to their publishers. The other covers are drawn for this website.</p>
+    </section>
+
+    <!-- Research themes -->
+    <section class="home-section home-section-alt" id="research-themes">
+        <div class="container">
+            <header class="home-section-head">
+                <p class="eyebrow">Research programme</p>
+                <h2>Questions I work on</h2>
+                <p>Six connected themes, linked by a commitment to transparent, reproducible and policy-relevant methods.</p>
+            </header>
+
+            <ol class="themes-grid">
+                <li class="theme-card animate-on-scroll">
+                    <span class="theme-num">01</span>
+                    <h3>Road safety &amp; driver behaviour</h3>
+                    <p>Crash-severity modelling, risky driving and riding intention, fatigue and the working conditions of professional drivers.</p>
+                    <span class="theme-methods">Crash data &middot; JD-R &middot; MRBQ</span>
+                </li>
+                <li class="theme-card animate-on-scroll">
+                    <span class="theme-num">02</span>
+                    <h3>Explainable AI for transport</h3>
+                    <p>Interpretable machine learning that shows <em>why</em> a model predicts risk, and tests whether those explanations are stable.</p>
+                    <span class="theme-methods">XGBoost &middot; SHAP &middot; LIME</span>
+                </li>
+                <li class="theme-card animate-on-scroll">
+                    <span class="theme-num">03</span>
+                    <h3>Large language models in transportation</h3>
+                    <p>Mapping how LLMs are used across the field and building LLM-assisted tools for analysis, policy and decision support.</p>
+                    <span class="theme-methods">LLMs &middot; RAG &middot; Bibliometrics</span>
+                </li>
+                <li class="theme-card animate-on-scroll">
+                    <span class="theme-num">04</span>
+                    <h3>Intelligent transportation systems</h3>
+                    <p>Adaptive traffic-signal control, IoT, edge AI and microsimulation for safer and more efficient networks.</p>
+                    <span class="theme-methods">SUMO &middot; VISSIM &middot; TinyML</span>
+                </li>
+                <li class="theme-card animate-on-scroll">
+                    <span class="theme-num">05</span>
+                    <h3>Travel behaviour &amp; technology adoption</h3>
+                    <p>Why people adopt Mobility-as-a-Service, e-mobility and new transport modes, especially in emerging economies.</p>
+                    <span class="theme-methods">PLS-SEM &middot; fsQCA &middot; Mode choice</span>
+                </li>
+                <li class="theme-card animate-on-scroll">
+                    <span class="theme-num">06</span>
+                    <h3>Sustainable mobility</h3>
+                    <p>EV charging equity, public transport and emissions policy, evaluated through transparent scenario analysis.</p>
+                    <span class="theme-methods">EV equity &middot; Transit &middot; Policy</span>
+                </li>
+            </ol>
+        </div>
     </section>
 
     <section class="home-section" id="landscape-section">
@@ -670,9 +705,11 @@
     <script src="js/featured-publications.js?v=20261004"></script>
     <script src="js/site-data.js?v=20261004"></script>
     <script src="js/figure-showcase.js?v=20261112j"></script>
-    <script src="js/flow-road.js?v=20261231"></script>
+    <script src="js/choice-model.js?v=20261231e"></script>
+    <script src="js/choice-city.js?v=20261231f"></script>
     <script src="js/landscape.js?v=20261231"></script>
     <script src="js/journal-covers.js?v=20261231g" data-logos="../assets/images/publishers/"></script>
+    <script src="js/highlights.js?v=20261231"></script>
     <script src="js/coverflow.js?v=20261231i"></script>
     <script src="js/motion.js?v=20261231"></script>
 </body>
