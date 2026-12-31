@@ -15,7 +15,11 @@
             a.innerHTML = JournalCovers.html(JournalCovers.find(name)) + '<span class="shelf-count">' + n + (n === 1 ? ' paper' : ' papers') + '</span>';
             li.appendChild(a); row.appendChild(li);
         });
+        var accepted = data.publications.filter(function (p) { return p.category === 'accepted-journal'; }).length;
+        var papers = names.reduce(function (sum, name) { return sum + count[name]; }, 0);
         section.querySelector('[data-journals]').textContent = names.length;
+        section.querySelector('[data-papers]').textContent = papers;
+        section.querySelector('[data-split]').textContent = accepted ? (papers - accepted) + ' published and ' + accepted + ' accepted' : papers + ' published';
         section.hidden = false;
         var step = function () { return row.children[1].offsetLeft - row.children[0].offsetLeft; };
         var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

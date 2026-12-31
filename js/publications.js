@@ -150,6 +150,7 @@
         state.publications.filter((item) => /journal/.test(item.category)).forEach((item) => counts.set(item.venue, (counts.get(item.venue) || 0) + 1));
         const shelf = document.getElementById('journalShelf');
         document.getElementById('journalCount').textContent = counts.size;
+        document.getElementById('journalPaperCount').textContent = [...counts.values()].reduce((sum, count) => sum + count, 0);
         shelf.innerHTML = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([venue, count]) => {
             const label = `${count} ${count === 1 ? 'paper' : 'papers'}`;
             return `<li><button type="button" data-journal="${escapeHtml(venue)}" aria-label="${escapeHtml(venue)}, show ${label}">${JournalCovers.html(JournalCovers.find(venue))}<span class="shelf-count">${label}</span></button></li>`;
