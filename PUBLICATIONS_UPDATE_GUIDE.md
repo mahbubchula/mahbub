@@ -44,7 +44,7 @@ Optional fields used only by the lab website:
 - `"labPaper": true` shows the "Lab paper" label.
 - `"editors": "A. Editor, & B. Editor"` shows the editors of a book.
 
-The lab website also holds a built-in copy for visitors who cannot reach this file. To refresh it, run `node refresh-backup.js` in the lab website folder.
+The lab website also holds a built-in copy for visitors who cannot reach this file. GitHub refreshes it every day. To refresh it at once, open the lab repository on GitHub, then Actions, "Refresh saved papers", "Run workflow". The job changes nothing if the list is broken or suddenly has more than 5 papers fewer.
 
 ## Accepted papers and inactive DOIs
 
