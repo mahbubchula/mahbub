@@ -63,11 +63,11 @@
        'title' and 'tile' are pictures in the covers folder. */
     var BRAND_COVERS = {
         'Scientific Reports': { ink: '#111111', sub: 'nature portfolio' },
-        'Future Transportation': { ink: '#0b3a20', title: 'future-transportation-name.png', tile: 'future-transportation-tile.png' },
+        'Future Transportation': { ink: '#0b3a20', title: 'future-transportation-name.png', tile: 'future-transportation-tile.png', foot: true },
         'IEEE Access': { ink: '#00629b' },
-        'Frontiers in Future Transportation': { ink: '#2b1d52' },
-        'Frontiers in Sustainable Cities': { ink: '#0f3b3a' },
-        'Frontiers in Public Health': { ink: '#6a1f1f' },
+        'Frontiers in Future Transportation': { ink: '#2b1d52', mark: 'frontiers-logo.png' },
+        'Frontiers in Sustainable Cities': { ink: '#0f3b3a', mark: 'frontiers-logo.png' },
+        'Frontiers in Public Health': { ink: '#6a1f1f', mark: 'frontiers-logo.png' },
         'ASEAN Journal of Scientific and Technological Reports': { ink: '#12305a' },
         'International Journal of Integrated Engineering': { ink: '#1b2f4a' }
     };
@@ -182,11 +182,11 @@
         var brand = BRAND_COVERS[j.name];
         if (brand) {
             var file = function (f) { return esc(new URL('../covers/' + f, LOGOS).href); };
-            return '<span class="jc jc-brand' + (o.mini ? ' jc-mini' : '') + '" style="--dark:' + brand.ink + ';--bright:' + j.bright + ';--size:' + (j.name.length > 40 ? 8 : 10) + 'cqw;--word:' + ((j.publisher.word || '').length > 20 ? 7 : 10) + 'cqw" aria-hidden="true"><span class="jc-face">' +
+            return '<span class="jc jc-brand' + (o.mini ? ' jc-mini' : '') + '" style="--dark:' + brand.ink + ';--bright:' + j.bright + ';--size:' + (brand.mark ? 8.4 : j.name.length > 40 ? 8 : 10) + 'cqw;--word:' + ((j.publisher.word || '').length > 20 ? 7 : 10) + 'cqw" aria-hidden="true"><span class="jc-face">' +
                 (brand.title ? '<img class="jc-title" src="' + file(brand.title) + '" alt="">' :
-                    '<span class="jc-big">' + logo(j.publisher) + '</span>' + (brand.sub ? '<span class="jc-sub">' + esc(brand.sub) + '</span>' : o.mini ? '' : '<span class="jc-name">' + esc(j.name) + '</span>')) +
+                    (brand.mark ? '<img class="jc-title jc-mark" src="' + file(brand.mark) + '" alt="">' : '<span class="jc-big">' + logo(j.publisher) + '</span>') + (brand.sub ? '<span class="jc-sub">' + esc(brand.sub) + '</span>' : o.mini ? '' : '<span class="jc-name">' + esc(j.name) + '</span>')) +
                 '<span class="jc-panel">' + (brand.tile ? '<img src="' + file(brand.tile) + '" alt="">' : '<svg viewBox="0 200 300 200" preserveAspectRatio="xMidYMax slice">' + ART[j.art](random(j.name)) + '</svg>') + '</span>' +
-                (o.mini ? '' : '<span class="jc-foot"><span>' + esc(o.line || j.publisher.name) + '</span><span>' + esc(o.year || '') + '</span></span>') + '</span></span>';
+                (o.mini ? '' : '<span class="jc-foot"><span>' + (brand.foot ? logo(j.publisher) : esc(o.line || j.publisher.name)) + '</span><span>' + esc(o.year || '') + '</span></span>') + '</span></span>';
         }
         /* conferences and books share one general cover per publisher */
         var general = j.kind === 'Proceedings' || j.kind === 'Book', base = GENERAL[j.pub];

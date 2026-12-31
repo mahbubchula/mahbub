@@ -29,6 +29,7 @@
 .jc-brand .jc-big { margin-top: 4cqw; } .jc-brand .jc-big .jc-logo { --h: min(22cqw, calc(78cqw / var(--ratio))); }
 .jc-brand .jc-sub { color: inherit; font-size: 7cqw; } .jc-brand .jc-name { margin-top: 5cqw; }
 .jc-brand .jc-title { position: relative; z-index: 1; display: block; width: 78cqw; margin-top: 6cqw; }
+.jc-brand .jc-mark { margin-top: 2cqw; } .jc-mark + .jc-name { margin-top: 4cqw; } .jc-foot .jc-logo { --h: 14cqw; } .jc-foot { align-items: center; }
 .jc-panel { position: absolute; inset: auto 0 0 0; height: 62cqw; overflow: hidden; background: var(--dark); } .jc-panel img { width: 100%; height: 100%; object-fit: cover; }
 .jc-brand .jc-foot { color: #fff; }
 .jc-mini.jc-brand .jc-face { padding: 10cqw 5cqw 5cqw 12cqw; } .jc-mini.jc-brand .jc-word { font-size: 14cqw; } .jc-mini.jc-brand .jc-sub { font-size: 9cqw; }
